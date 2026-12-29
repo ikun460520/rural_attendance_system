@@ -1,0 +1,342 @@
+/* ============================================================
+   登录 / 注册页 · 青山朝阳主题
+   ============================================================ */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0e4f40;
+}
+
+.auth-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 40, 33, 0.9) 0%,
+    rgba(7, 40, 33, 0.74) 28%,
+    rgba(7, 40, 33, 0.34) 56%,
+    rgba(7, 40, 33, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+.auth-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding: 44px 52px;
+}
+
+/* ---------------- 左侧品牌区 ---------------- */
+.auth-brand {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 139, 0.45);
+  background: rgba(246, 211, 139, 0.12);
+  color: #f8dfae;
+  font-size: 12.5px;
+  letter-spacing: 2.5px;
+}
+
+.auth-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6cf86;
+  box-shadow: 0 0 0 3px rgba(246, 207, 134, 0.25);
+}
+
+.auth-emblem {
+  width: 58px;
+  height: 58px;
+  margin: 30px 0 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #f9dfa4 0%, #e2a544 55%, #c8851c 100%);
+  color: #0e4f40;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: 0 0 0 5px rgba(246, 207, 134, 0.16), 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.auth-brand h1 {
+  margin: 0 0 20px;
+  font-size: 40px;
+  line-height: 1.46;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.35);
+}
+
+.auth-brand h1 .accent {
+  color: #f8d48b;
+}
+
+.auth-brand .intro {
+  margin: 0 0 26px;
+  max-width: 440px;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.auth-brand .feature {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-brand .feature li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 13px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.auth-brand .feature li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f6cf86;
+  box-shadow: 0 0 0 4px rgba(246, 207, 134, 0.18);
+}
+
+.auth-brand .foot {
+  margin-top: 34px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------------- 右侧卡片 ---------------- */
+.auth-card {
+  flex: none;
+  width: 424px;
+  padding: 40px 38px 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 34px 80px -28px rgba(4, 30, 24, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  backdrop-filter: blur(12px);
+}
+
+.auth-card.wide {
+  width: 580px;
+  padding: 34px 38px 26px;
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.auth-card .sub {
+  position: relative;
+  margin: 0 0 26px;
+  padding-bottom: 18px;
+  color: var(--ink-3);
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.auth-card .sub::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d9972b, #f0c879);
+}
+
+.auth-card .el-form-item {
+  margin-bottom: 18px;
+}
+
+.auth-card.wide .el-form-item {
+  margin-bottom: 14px;
+}
+
+.auth-card .el-input--large {
+  --el-input-height: 48px;
+  font-size: 14px;
+}
+
+.auth-card .el-input__wrapper {
+  border-radius: 12px;
+  background: #f9f7f0;
+  box-shadow: 0 0 0 1px #e9e5d6 inset;
+  padding: 0 14px;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-card .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #cfc9b4 inset;
+}
+
+.auth-card .el-input__wrapper.is-focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px #16785a inset, 0 0 0 4px rgba(22, 120, 90, 0.1);
+}
+
+.auth-card.wide .el-input__wrapper {
+  border-radius: 10px;
+}
+
+.auth-card.wide .el-form-item__label {
+  padding-bottom: 3px;
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.auth-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 8px;
+}
+
+.auth-card.wide .auth-submit {
+  margin-top: 10px;
+}
+
+.auth-switch {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.auth-switch .el-link {
+  margin-left: 4px;
+  vertical-align: baseline;
+  font-weight: 600;
+}
+
+/* ---------------- 演示账号 ---------------- */
+.demo {
+  margin-top: 24px;
+  padding: 14px 14px 8px;
+  border-radius: 14px;
+  background: #faf7ee;
+  border: 1px solid #f0e9d5;
+}
+
+.demo-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--gold-deep);
+}
+
+.demo-title span {
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #a89f88;
+}
+
+.demo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.demo-row:hover {
+  background: #ffffff;
+  box-shadow: 0 4px 12px -6px rgba(21, 46, 40, 0.2);
+}
+
+.demo-row code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  color: var(--brand-deep);
+  background: rgba(22, 120, 90, 0.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1024px) {
+  .auth-wrap {
+    gap: 32px;
+    padding: 32px;
+  }
+
+  .auth-brand h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-brand {
+    display: none;
+  }
+
+  .auth-veil {
+    background: rgba(7, 40, 33, 0.42);
+  }
+
+  .auth-wrap {
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .auth-card,
+  .auth-card.wide {
+    width: 100%;
+    max-width: 560px;
+    padding: 32px 26px 24px;
+  }
+}
